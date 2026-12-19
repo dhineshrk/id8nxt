@@ -1,7 +1,6 @@
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
-import { join } from 'path';
 import { AnalyticsService } from './analytics/analytics.service';
 import { AnalyticsResolver } from './graphql/analytics.resolver';
 
@@ -9,7 +8,7 @@ import { AnalyticsResolver } from './graphql/analytics.resolver';
   imports: [
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
-      autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
+      autoSchemaFile: true,
       sortSchema: true,
       playground: false,
       introspection: true,

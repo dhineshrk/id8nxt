@@ -3,7 +3,7 @@ services:
     name: pulseops
     runtime: node
     plan: free
-    buildCommand: npm install && npm --prefix backend install --legacy-peer-deps && npm --prefix frontend install && npm run build
+    buildCommand: npm install --include=dev && npm --prefix backend install --include=dev --legacy-peer-deps && npm --prefix frontend install --include=dev && npm run build
     startCommand: node backend/dist/main
     envVars:
       - key: NODE_ENV
