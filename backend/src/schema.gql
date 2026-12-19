@@ -1,0 +1,246 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type CasingNormalizationIssueModel {
+  date: String!
+  normalizedService: String!
+  originalService: String!
+  sourceIndex: Int!
+}
+
+type DailyAggregatePointModel {
+  costUsd: Float!
+  date: String!
+  errorRatePercent: Float!
+  errors: Int!
+  observationCount: Int!
+  p95Ms: Float
+  requests: Int!
+}
+
+type DashboardOverviewModel {
+  activeServicesCount: Int!
+  averageP95Latency: KpiMetricModel!
+  criticalServicesCount: Int!
+  dailyTrends: [DailyAggregatePointModel!]!
+  dateRangeEnd: String!
+  dateRangeStart: String!
+  healthyServicesCount: Int!
+  infrastructureCost: KpiMetricModel!
+  lastUpdated: String!
+  overallErrorRate: KpiMetricModel!
+  previousPeriodEnd: String
+  previousPeriodStart: String
+  systemStatus: HealthStatus!
+  totalRequests: KpiMetricModel!
+  warningServicesCount: Int!
+}
+
+type DataQualityReportModel {
+  casingNormalizations: [CasingNormalizationIssueModel!]!
+  casingNormalizationsCount: Int!
+  cleaningNotes: [String!]!
+  completenessPercent: Float!
+  dateRangeEnd: String!
+  dateRangeStart: String!
+  duplicateRecords: [DuplicateRecordIssueModel!]!
+  duplicateRecordsCount: Int!
+  expectedObservations: Int!
+  invalidCostRecords: [InvalidCostIssueModel!]!
+  invalidCostRecordsCount: Int!
+  missingMetricRecords: [MissingMetricIssueModel!]!
+  missingMetricValuesCount: Int!
+  missingObservations: [MissingObservationIssueModel!]!
+  missingObservationsCount: Int!
+  outOfOrderRecordsCount: Int!
+  totalSourceRecords: Int!
+  validRecords: Int!
+}
+
+type DuplicateRecordIssueModel {
+  costUsd: Float
+  date: String!
+  errors: Int
+  isExactDuplicate: Boolean!
+  keptSourceIndex: Int!
+  originalService: String!
+  p95Ms: Float
+  reason: String!
+  requests: Int
+  service: String!
+  sourceIndex: Int!
+}
+
+enum HealthStatus {
+  CRITICAL
+  HEALTHY
+  WARNING
+}
+
+enum InsightCategory {
+  COST_ANOMALY
+  DATA_QUALITY
+  ERROR_RATE_INCREASE
+  LATENCY_INCREASE
+  MISSING_DATA
+  PERSISTENT_DEGRADATION
+  TRAFFIC_SHIFT
+}
+
+enum InsightSeverity {
+  CRITICAL
+  HIGH
+  LOW
+  MEDIUM
+}
+
+type InvalidCostIssueModel {
+  date: String!
+  rawCostUsd: Float
+  reason: String!
+  service: String!
+  sourceIndex: Int!
+}
+
+type KpiMetricModel {
+  contextNote: String!
+  label: String!
+  percentageChange: Float
+  previousValue: Float
+  status: HealthStatus!
+  unit: String!
+  value: Float!
+}
+
+input MetricsFilterInput {
+  endDate: String
+  regions: [String!]
+  search: String
+  services: [String!]
+  startDate: String
+}
+
+type MissingMetricIssueModel {
+  date: String!
+  field: String!
+  reason: String!
+  service: String!
+  sourceIndex: Int!
+}
+
+type MissingObservationIssueModel {
+  date: String!
+  expectedRegion: String!
+  service: String!
+}
+
+type OperationalInsightModel {
+  category: InsightCategory!
+  comparisonPeriod: String!
+  detectedAt: String!
+  id: String!
+  priorityScore: Int!
+  service: String!
+  severity: InsightSeverity!
+  suggestedInvestigation: String!
+  supportingMetric: String!
+  title: String!
+  whatHappened: String!
+  whyItMatters: String!
+}
+
+input PaginationInput {
+  limit: Int = 250
+  offset: Int = 0
+}
+
+type Query {
+  """List of available cloud regions."""
+  availableRegions: [String!]!
+
+  """List of normalized service identifiers."""
+  availableServices: [String!]!
+
+  """
+  Executive overview KPIs, period comparison, and daily aggregate trends.
+  """
+  dashboardOverview(filter: MetricsFilterInput): DashboardOverviewModel!
+
+  """
+  Dataset cleaning summary, rejected duplicates, invalid costs, and missing observations.
+  """
+  dataQuality: DataQualityReportModel!
+
+  """
+  Detailed analytics, health score breakdown, and insights for a single service.
+  """
+  serviceDetails(filter: MetricsFilterInput, service: String!): ServiceDetailsModel!
+
+  """Per-service health scores, statuses, and cost efficiency metrics."""
+  serviceHealth(filter: MetricsFilterInput): [ServiceHealthModel!]!
+
+  """Prioritized, deterministic operational intelligence insights."""
+  serviceInsights(filter: MetricsFilterInput): [OperationalInsightModel!]!
+
+  """Filtered, cleaned daily service metric records with pagination."""
+  serviceMetrics(filter: MetricsFilterInput, pagination: PaginationInput): ServiceMetricsPageModel!
+}
+
+type ServiceDetailsModel {
+  costPer1kRequests: Float
+  costUsd: Float!
+  dailyMetrics: [ServiceMetricRecordModel!]!
+  errorRatePercent: Float!
+  errors: Int!
+  expectedDays: Int!
+  healthScore: Int!
+  insights: [OperationalInsightModel!]!
+  invalidCostCount: Int!
+  missingP95Count: Int!
+  observations: [String!]!
+  observedDays: Int!
+  p95Ms: Float
+  reasons: [String!]!
+  region: String!
+  requests: Int!
+  service: String!
+  status: HealthStatus!
+}
+
+type ServiceHealthModel {
+  costPer1kRequests: Float
+  costUsd: Float!
+  errorRatePercent: Float!
+  errors: Int!
+  expectedDays: Int!
+  healthScore: Int!
+  invalidCostCount: Int!
+  missingP95Count: Int!
+  observedDays: Int!
+  p95Ms: Float
+  reasons: [String!]!
+  region: String!
+  requests: Int!
+  service: String!
+  status: HealthStatus!
+}
+
+type ServiceMetricRecordModel {
+  costUsd: Float
+  date: String!
+  errors: Int
+  hasMissingMetric: Boolean!
+  hasValidCost: Boolean!
+  hasValidP95: Boolean!
+  originalService: String!
+  p95Ms: Float
+  region: String!
+  requests: Int
+  service: String!
+}
+
+type ServiceMetricsPageModel {
+  items: [ServiceMetricRecordModel!]!
+  totalCount: Int!
+}
