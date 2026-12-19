@@ -11,17 +11,22 @@ PulseOps transforms imperfect service telemetry into an actionable operations co
 └── package.json          # Root runner (one-command dev, build, test, typecheck)
 ```
 
-## Quick Start
+## Quick Start (One Command)
 
-### 1. Install Dependencies
+After cloning the repository, run a single command from the root directory:
+
 ```bash
-npm run install:all
+npm start
 ```
 
-### 2. Start Development Servers (One Command)
-```bash
-npm run dev
-```
+This automatically:
+1. Installs root, `backend/`, and `frontend/` dependencies if `node_modules/` is missing.
+2. Starts the NestJS GraphQL backend (`http://localhost:4000`) and Vite frontend (`http://localhost:7000`).
+3. Opens `http://localhost:7000` in your default browser once both servers are ready.
+
+### Individual Commands
+- **Dev servers only (when already installed)**: `npm run dev`
+- **Install all dependencies**: `npm run install:all`
 - **Frontend**: `http://localhost:7000` (proxies `/graphql` and `/altair` to `localhost:4000`)
 - **GraphQL Endpoint**: `http://localhost:4000/graphql`
 - **Altair GraphQL Client**: `http://localhost:4000/altair`
