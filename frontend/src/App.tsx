@@ -23,6 +23,7 @@ import { InsightPanel } from '@/components/InsightPanel';
 import { ServiceHealthTable } from '@/components/ServiceHealthTable';
 import { ServiceDetailsModal } from '@/components/ServiceDetailsModal';
 import { DataQualitySummary } from '@/components/DataQualitySummary';
+import { CommandPalette } from '@/components/CommandPalette';
 import { LoadingState } from '@/components/LoadingState';
 import { ErrorBanner } from '@/components/EmptyState';
 import { StatusBadge } from '@/components/HealthIndicator';
@@ -42,11 +43,23 @@ export function App() {
 
   const [activeSection, setActiveSection] = useState<NavSection>('overview');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string | null>(null);
   const [filter, setFilter] = useState<MetricsFilter>({
     startDate: '2026-10-01',
     endDate: '2026-10-30',
   });
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const cleanFilter = useMemo<MetricsFilter>(() => {
     const next: MetricsFilter = {};
@@ -167,6 +180,7 @@ export function App() {
             onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
             lastUpdated={overview?.lastUpdated}
             onExportCsv={handleExportCsv}
+            onOpenCommandPalette={() => setCommandOpen(true)}
             minDate={dataQuality?.dateRangeStart ?? '2026-10-01'}
             maxDate={dataQuality?.dateRangeEnd ?? '2026-10-30'}
           />
@@ -314,6 +328,18 @@ export function App() {
           service={selectedService}
           filter={cleanFilter}
           onClose={() => setSelectedService(null)}
+        />
+
+        <CommandPalette
+          open={commandOpen}
+          onClose={() => setCommandOpen(false)}
+          servicesHealth={servicesHealth}
+          onSelectService={setSelectedService}
+          onNavigate={setActiveSection}
+          theme={theme}
+          onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+          onExportCsv={handleExportCsv}
+          onClearFilters={handleClearFilters}
         />
       </div>
     </MotionConfig>

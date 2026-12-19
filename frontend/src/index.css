@@ -4,27 +4,27 @@
 
 @layer base {
   :root {
-    --bg-canvas: #fafafa;
+    --bg-canvas: #f8fafc;
     --bg-surface: #ffffff;
-    --bg-subtle: #f4f4f5;
+    --bg-subtle: #f1f5f9;
     --bg-elevated: #ffffff;
-    --border-subtle: #e4e4e7;
-    --border-strong: #d4d4d8;
-    --text-primary: #09090b;
-    --text-secondary: #52525b;
-    --text-muted: #71717a;
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
     --accent: #4f46e5;
-    --accent-muted: rgba(79, 70, 229, 0.1);
+    --accent-muted: rgba(79, 70, 229, 0.08);
   }
 
   .dark {
     --bg-canvas: #09090b;
-    --bg-surface: #111114;
-    --bg-subtle: #18181b;
-    --bg-elevated: #1c1c21;
-    --border-subtle: #27272a;
-    --border-strong: #3f3f46;
-    --text-primary: #fafafa;
+    --bg-surface: #101014;
+    --bg-subtle: #18181d;
+    --bg-elevated: #1c1c22;
+    --border-subtle: #232329;
+    --border-strong: #383842;
+    --text-primary: #f4f4f5;
     --text-secondary: #a1a1aa;
     --text-muted: #71717a;
     --accent: #6366f1;
@@ -45,6 +45,22 @@
 
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  button,
+  [role="button"],
+  a[href],
+  select,
+  summary,
+  input[type="date"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
   }
 }
 

@@ -22,7 +22,7 @@ npm run install:all
 ```bash
 npm run dev
 ```
-- **Frontend**: `http://localhost:5173` (proxies `/graphql` and `/altair` to `localhost:4000`)
+- **Frontend**: `http://localhost:7000` (proxies `/graphql` and `/altair` to `localhost:4000`)
 - **GraphQL Endpoint**: `http://localhost:4000/graphql`
 - **Altair GraphQL Client**: `http://localhost:4000/altair`
 

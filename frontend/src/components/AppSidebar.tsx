@@ -56,35 +56,48 @@ export function AppSidebar({
   return (
     <aside
       className={cn(
-        'sticky top-0 flex h-screen shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-all duration-200',
+        'sticky top-0 relative flex h-screen shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-[width] duration-200',
         collapsed ? 'w-16' : 'w-60',
       )}
     >
-      {/* Brand */}
-      <div className="flex h-14 items-center justify-between border-b border-[var(--border-subtle)] px-3.5">
-        <div className="flex items-center gap-2.5 overflow-hidden">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-indigo-600 text-white">
-            <Activity className="h-4 w-4" />
-          </div>
-          {!collapsed && (
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
-                PulseOps
-              </span>
-              <span className="flex items-center gap-1.5 text-[10px] text-[var(--text-muted)]">
-                <span className={cn('h-1.5 w-1.5 rounded-full', statusDot)} />
+      {/* Floating Edge Collapse/Expand Handle */}
+      <button
+        type="button"
+        onClick={onToggleCollapse}
+        aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        className="absolute -right-3 top-4 z-30 flex h-6 w-6 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] shadow-sm transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+      >
+        {collapsed ? (
+          <ChevronRight className="h-3.5 w-3.5" />
+        ) : (
+          <ChevronLeft className="h-3.5 w-3.5" />
+        )}
+      </button>
+
+      {/* Brand Header */}
+      <div
+        className={cn(
+          'flex h-14 items-center border-b border-[var(--border-subtle)]',
+          collapsed ? 'justify-center px-2' : 'gap-2.5 px-4',
+        )}
+      >
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
+          <Activity className="h-4 w-4" />
+        </div>
+        {!collapsed && (
+          <div className="min-w-0 flex flex-col">
+            <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+              PulseOps
+            </span>
+            <span className="flex items-center gap-1.5 text-[10px] text-[var(--text-muted)]">
+              <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', statusDot)} />
+              <span className="truncate">
                 {systemStatus ? `System ${systemStatus.toLowerCase()}` : 'Ops Intelligence'}
               </span>
-            </div>
-          )}
-        </div>
-        <button
-          onClick={onToggleCollapse}
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="rounded p-1 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-        >
-          {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-        </button>
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Primary Nav */}
@@ -95,23 +108,28 @@ export function AppSidebar({
           return (
             <button
               key={item.id}
+              type="button"
               onClick={() => onNavigate(item.id)}
               title={collapsed ? item.label : undefined}
               className={cn(
-                'flex w-full items-center justify-between rounded-md px-2.5 py-2 text-xs font-medium transition-colors',
+                'relative flex w-full items-center rounded-md text-xs font-medium transition-colors',
+                collapsed ? 'justify-center px-0 py-2.5' : 'justify-between px-2.5 py-2',
                 active
                   ? 'bg-[var(--accent-muted)] text-[var(--accent)]'
                   : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]',
               )}
             >
-              <span className="flex items-center gap-2.5 truncate">
+              <span className="flex items-center gap-2.5">
                 <Icon className="h-4 w-4 shrink-0" />
-                {!collapsed && <span>{item.label}</span>}
+                {!collapsed && <span className="whitespace-nowrap">{item.label}</span>}
               </span>
               {!collapsed && item.badge !== undefined && item.badge > 0 && (
                 <span className="rounded-full bg-rose-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-rose-500 dark:text-rose-400">
                   {item.badge}
                 </span>
+              )}
+              {collapsed && item.badge !== undefined && item.badge > 0 && (
+                <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500" />
               )}
             </button>
           );
@@ -120,7 +138,7 @@ export function AppSidebar({
 
       {/* Service Quick Jump */}
       {!collapsed && servicesHealth.length > 0 && (
-        <div className="mt-2 flex-1 overflow-y-auto border-t border-[var(--border-subtle)] px-2.5 py-3">
+        <div className="mt-1 flex-1 overflow-y-auto border-t border-[var(--border-subtle)] px-2.5 py-3">
           <div className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             Monitored Services
           </div>
@@ -135,14 +153,15 @@ export function AppSidebar({
               return (
                 <button
                   key={svc.service}
+                  type="button"
                   onClick={() => onSelectService(svc.service)}
                   className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                 >
-                  <span className="flex items-center gap-2 truncate">
+                  <span className="flex min-w-0 items-center gap-2">
                     <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', dot)} />
                     <span className="truncate font-mono text-[11px]">{svc.service}</span>
                   </span>
-                  <span className="font-mono text-[10px] tabular-nums text-[var(--text-muted)]">
+                  <span className="ml-2 shrink-0 font-mono text-[10px] tabular-nums text-[var(--text-muted)]">
                     {svc.healthScore}
                   </span>
                 </button>
@@ -159,11 +178,14 @@ export function AppSidebar({
           target="_blank"
           rel="noreferrer"
           title="Open Altair GraphQL Client"
-          className="flex items-center justify-between rounded-md px-2.5 py-2 text-xs text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+          className={cn(
+            'flex items-center rounded-md text-xs font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]',
+            collapsed ? 'justify-center px-0 py-2' : 'justify-between px-2.5 py-2',
+          )}
         >
-          <span className="flex items-center gap-2 truncate">
+          <span className="flex items-center gap-2">
             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-            {!collapsed && <span>Altair GraphQL</span>}
+            {!collapsed && <span className="whitespace-nowrap">Altair GraphQL</span>}
           </span>
         </a>
       </div>

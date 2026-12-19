@@ -104,8 +104,9 @@ export function InsightPanel({
 
           {compact && onViewAll && insights.length > 5 && (
             <button
+              type="button"
               onClick={onViewAll}
-              className="text-xs font-medium text-[var(--accent)] hover:underline"
+              className="inline-flex h-7 items-center whitespace-nowrap rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs font-medium text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-muted)]"
             >
               View all ({insights.length})
             </button>
