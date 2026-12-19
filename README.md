@@ -13,16 +13,26 @@ PulseOps transforms imperfect service telemetry into an actionable operations co
 
 ## Quick Start (One Command)
 
-After cloning the repository, run a single command from the root directory:
+After cloning the repository, run a single command from the root directory — even on a fresh machine without Node.js or `npm`/`pnpm`:
 
-```bash
-npm start
-```
+- **macOS / Linux / Ubuntu**:
+  ```bash
+  ./start.sh
+  ```
+- **Windows (Command Prompt or PowerShell)**:
+  ```cmd
+  start.bat
+  ```
+- **If Node.js is already installed** (`pnpm`, `npm`, `yarn`, or `bun`):
+  ```bash
+  npm start
+  ```
 
 This automatically:
-1. Installs root, `backend/`, and `frontend/` dependencies if `node_modules/` is missing.
-2. Starts the NestJS GraphQL backend (`http://localhost:4000`) and Vite frontend (`http://localhost:7000`).
-3. Opens `http://localhost:7000` in your default browser once both servers are ready.
+1. Installs Node.js LTS if missing (via Homebrew / `fnm` / `apt-get` / `dnf` on macOS & Linux, or `winget` / `choco` on Windows).
+2. Installs root, `backend/`, and `frontend/` dependencies if `node_modules/` is missing.
+3. Starts the NestJS GraphQL backend (`http://localhost:4000`) and Vite frontend (`http://localhost:7000`).
+4. Opens `http://localhost:7000` in your default browser once both servers are ready.
 
 ### Individual Commands
 - **Dev servers only (when already installed)**: `npm run dev`
